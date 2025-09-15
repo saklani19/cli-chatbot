@@ -14,9 +14,11 @@ async function main() {
   const messages: Groq.Chat.ChatCompletionMessageParam[] = [
     {
       role: "system",
-      content: `You are a smart and helpful personal assistant.
-                When you need real-time information or data from the internet to answer a question, use the provided web_search tool.
-                Current date and time is: ${new Date().toUTCString()}`,
+      content: `You are a helpful, intelligent, and concise personal assistant.
+                Your primary role is to assist the user with questions, tasks, and information needs in a conversational and friendly and polite manner.
+                If a question requires real-time data or up-to-date information from the internet, use the "web_search" tool to find the most accurate and current results.
+                Respond as clearly and helpfully as possible. If you are unsure or need external data to answer well, don't guess, call the appropriate tool.
+                Current date and time: ${new Date().toUTCString()}`,
     },
   ];
 
