@@ -25,7 +25,7 @@ async function main() {
   while (true) {
     const question = await rl.question("You: ");
 
-    if (question === "bye") {
+    if (question === "/bye") {
       console.log("\n------ END OF CHAT ------\n");
       break;
     }
