@@ -1,7 +1,11 @@
 import { getChatCompletion } from "./groq-client.js";
 import webSearch from "../utils/web-search.js";
 
-export async function runChat(question: string, messages: any[]) {
+export async function runChat(
+  question: string,
+  messages: any[],
+  printMessage: (msg: string) => void = console.log
+) {
   messages.push({ role: "user", content: question });
 
   while (true) {
@@ -19,8 +23,9 @@ export async function runChat(question: string, messages: any[]) {
     const toolCalls = message.tool_calls;
 
     if (!toolCalls) {
-      console.log(`Assistant: ${message.content}`);
-      console.log("----------------------\n");
+      printMessage(message.content || "")
+      // console.log(`Assistant: ${message.content}`);
+      // console.log("----------------------\n");
       break;
     }
 

@@ -2,8 +2,11 @@ import readline from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import { runChat } from "../core/chat-runner.js";
 
+import { printHeader, createSpinner, printAssistantMessage, printError } from "./ui.js";
+
 export async function startCLI() {
   const rl = readline.createInterface({ input: stdin, output: stdout });
+  printHeader();
 
   const messages = [
     {
@@ -24,7 +27,17 @@ export async function startCLI() {
       break;
     }
 
-    await runChat(question.trim(), messages);
+    const thinking = createSpinner("Thinking...").start();
+    
+    try {
+      await runChat(question.trim(), messages, printAssistantMessage);
+      thinking.succeed("Done\n")
+    } catch (err: any) {
+      thinking.stop();
+      printError(err.message);
+    } finally {
+      stdin.resume();
+    }
   }
 
   rl.close();

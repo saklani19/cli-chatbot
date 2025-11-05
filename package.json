@@ -13,8 +13,12 @@
   "type": "module",
   "dependencies": {
     "@tavily/core": "^0.5.11",
+    "boxen": "^8.0.1",
+    "chalk": "^5.6.2",
     "dotenv": "^17.2.2",
-    "groq-sdk": "^0.32.0"
+    "figlet": "^1.9.3",
+    "groq-sdk": "^0.32.0",
+    "ora": "^9.0.0"
   },
   "overrides": {
     "whatwg-url": "^14.2.0"
